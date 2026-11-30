@@ -103,12 +103,14 @@ TikTok策略 = fallback,新国时延优选,日本时延优选,美国时延优选
 # 当配置文件中存在有效的策略组时，内置的PROXY策略组将不再允许被调用，仅可使用用户配置的策略组
 # 配置文件已自带远程GEOIP, cn, DIRECT规则，请勿在此添加
 # 请勿修改远程CN REGION规则的排序甚至删除
+PROCESS-NAME,/Applications/ChatGPT.app/,日本手动策略
+PROCESS-NAME,/Applications/Cursor.app/,日本手动策略
 FINAL,兜底后备策略
 
 [Remote Rule]
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Telegram.list, policy=兜底后备策略, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=TikTok策略, tag=TikTok, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=日本时延优选, tag=OpenAI, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=日本手动策略, tag=OpenAI, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=日本时延优选, tag=Claude, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Gemini.list, policy=日本时延优选, tag=Gemini, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Copilot.list, policy=日本时延优选, tag=Copilot, enabled=true
