@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=T
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=美国时延优选, tag=Apple, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=日本手动策略, tag=OpenAI, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=日本时延优选, tag=Claude, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Gemini.list, policy=日本时延优选, tag=Gemini, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Google.list, policy=日本时延优选, tag=Google, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Copilot.list, policy=日本时延优选, tag=Copilot, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Perplexity.list, policy=日本时延优选, tag=Perplexity, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Mistral.list, policy=日本时延优选, tag=Mistral, enabled=true
