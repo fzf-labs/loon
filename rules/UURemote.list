@@ -1,0 +1,27 @@
+# NAME: UURemote
+# AUTHOR: fzf-labs
+# REPO: https://github.com/fzf-labs/loon
+# UPDATED: 2026-12-05
+# NOTE: 网易 UU 远程（UURemote 4.50.0）的控制面、信令和上报。
+#       不含整站 163.com、netease.com、webapp.163.com，也不含邮箱 appleimap.163.com。
+#       进程直连写在配置 [Rule]：PROCESS-NAME,/Applications/UURemote.app/,DIRECT
+# TOTAL: 13
+
+# 控制面和会话节点。sig-*、sig-dcdn-* 主机名随会话变化，用后缀盖住。
+DOMAIN-SUFFIX,nrd.nie.163.com
+DOMAIN-SUFFIX,uuyc.163.com
+DOMAIN,gv.163.com
+DOMAIN-SUFFIX,gameviewer.com
+DOMAIN-SUFFIX,gameviewer.cn
+
+# 日志、文件和崩溃上报
+DOMAIN-SUFFIX,proxima.nie.netease.com
+DOMAIN-SUFFIX,fp.ps.netease.com
+DOMAIN,sentry.netease.com
+DOMAIN,o540343.ingest.sentry.io
+
+# 更新、统计、客服。只写具体主机
+DOMAIN,adl.netease.com
+DOMAIN,fcount-api.webapp.163.com
+DOMAIN,uuyc.webapp.163.com
+DOMAIN,uuyc-aide-customer.webapp.163.com
