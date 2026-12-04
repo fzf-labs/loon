@@ -110,6 +110,7 @@ FINAL,兜底后备策略
 [Remote Rule]
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Telegram.list, policy=兜底后备策略, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=TikTok策略, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=美国时延优选, tag=Apple, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=日本手动策略, tag=OpenAI, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=日本时延优选, tag=Claude, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Gemini.list, policy=日本时延优选, tag=Gemini, enabled=true

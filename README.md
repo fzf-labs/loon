@@ -10,6 +10,7 @@
 rules/
   Telegram.list        # 按原先 Telegram.lsr 整理，40 条
   TikTok.list          # 按原先 TikTok.lsr 收成后缀
+  Apple.list           # Apple 服务域名，指向美国
   OpenAI.list          # OpenAI / ChatGPT / Sora
   Claude.list          # Anthropic / Claude
   Gemini.list          # Gemini、AI Studio、DeepMind、Antigravity
@@ -50,6 +51,7 @@ configs/
 ```ini
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Telegram.list, policy=兜底后备策略, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=TikTok策略, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=美国时延优选, tag=Apple, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=日本时延优选, tag=OpenAI, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=日本时延优选, tag=Claude, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Gemini.list, policy=日本时延优选, tag=Gemini, enabled=true
@@ -90,6 +92,8 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 ## 规则说明
 
 `rules/SpaceXAI.list` 覆盖 Cursor、Grok、Grok Bot、登录域名和 X：`cursor.sh`、`cursor.com`、`cursorapi.com`、`cursor-cdn.com`、`cursorvm.com`、`anysphere.inc`，以及 `spacexsi.com`、`grok.com`、`grokbot.com`、`x.ai`、`grokusercontent.com`、`grokipedia.com`、`x.com`、`twitter.com`。`rules/OpenAI.list` 只包含 OpenAI 相关域名，共 23 条，不包含整站 `stripe.com`、`sentry.io`、`auth0.com`。ChatGPT 自己的 `o33249.ingest.sentry.io` 和 `o207216.ingest.sentry.io` 单独保留。原先 `AI.lsr` 里的其他服务按产品拆成独立规则，`LLM-Gateway.list` 只放剩余的模型 API 和网关。`googleapis.com`、`microsoft.com`、`aliyuncs.com` 只保留具体主机，不包含整站 `bing.com`。`rules/China.list` 只有 `GEOIP,cn`。
+
+`rules/Apple.list` 覆盖 Apple 服务域名，共 21 条，远程规则策略为 `美国时延优选`。包含 `apple.com`、`icloud.com`、`mzstatic.com`、`cdn-apple.com` 等后缀。不包含整站 `akadns.net`、`edgekey.net`、`crashlytics.com`，也不包含 `apple.com.cn`、`icloud.com.cn`。
 
 `rules/Speedtest.list` 把原先约 18500 条测速服务器主机名收成 `speedtest`、`ookla` 两个关键词。`rules/TikTok.list` 把原先同一 CDN 下的多条主机名收成后缀，并去掉 `cocacola.co.jp`、`courses.snapsolve.com`、`api.snapkit.com`、`engagements.appsflyer.com` 这几个与 TikTok 无关的域名。
 
