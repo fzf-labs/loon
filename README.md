@@ -39,6 +39,7 @@ rules/
   LLM-Gateway.list     # 其余模型 API 与网关
   Speedtest.list       # 按原先约 18500 条测速主机名压缩
   UURemote.list        # 网易 UU 远程，DIRECT
+  DoubaoIme.list       # 豆包输入法，DIRECT
   LAN.list             # 私网地址，DIRECT
   China.list           # GEOIP,cn，DIRECT
 configs/
@@ -81,6 +82,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SpaceXAI.list, policy
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LLM-Gateway.list, policy=日本时延优选, tag=LLM-Gateway, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, policy=兜底后备策略, tag=Speedtest, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LAN.list, policy=DIRECT, tag=LAN, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DIRECT, tag=CN REGION, enabled=true
 ```
@@ -98,6 +100,8 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 `rules/Apple.list` 覆盖 Apple 服务域名，共 21 条，远程规则策略为 `美国时延优选`。包含 `apple.com`、`icloud.com`、`mzstatic.com`、`cdn-apple.com` 等后缀。不包含整站 `akadns.net`、`edgekey.net`、`crashlytics.com`，也不包含 `apple.com.cn`、`icloud.com.cn`。
 
 `rules/UURemote.list` 只覆盖网易 UU 远程，共 13 条，策略为 `DIRECT`。包含 `nrd.nie.163.com`、`uuyc.163.com`、`gameviewer.com`、`proxima.nie.netease.com`、`fp.ps.netease.com`，以及 `gv.163.com`、`sentry.netease.com`、`o540343.ingest.sentry.io`、`adl.netease.com` 这些具体主机。不含整站 `163.com`、`netease.com`。整包进程直连写在配置里：`PROCESS-NAME,/Applications/UURemote.app/,DIRECT`，这样会话节点的 UDP 不依赖域名。
+
+`rules/DoubaoIme.list` 只覆盖豆包输入法 macOS 1.1.2，共 10 条，策略为 `DIRECT`。包含 `ime.doubao.com`、`ime-igw.doubao.com`、`frontier-ime.doubao.com`、`shurufa.doubao.com`、`ime.oceancloudapi.com`、`ime-gw.oceancloudapi.com`、`lf-wave.doubaocdn.com`，并用 `audio-ime`、`ime-clip`、`ime-pts-sign` 盖住序号会变的语音长连接和词库 CDN。不含整站 `doubao.com`、`doubaocdn.com`、`bytedance.com`、`zijieapi.com`、`snssdk.com`、`byteimg.com`，也不含 `api-normal.doubao.com`、`speech.bytedance.com`、`pc-mon.zijieapi.com`。整包进程直连写在配置里：`PROCESS-NAME,/Library/Input Methods/DoubaoIme.app/,DIRECT`，设置页和更新进程都在这个包里，语音和监控这些公共主机只在输入法进程内直连。
 
 `rules/Speedtest.list` 把原先约 18500 条测速服务器主机名收成 `speedtest`、`ookla` 两个关键词。`rules/TikTok.list` 把原先同一 CDN 下的多条主机名收成后缀，并去掉 `cocacola.co.jp`、`courses.snapsolve.com`、`api.snapkit.com`、`engagements.appsflyer.com` 这几个与 TikTok 无关的域名。
 
