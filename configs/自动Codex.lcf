@@ -107,6 +107,7 @@ TikTok策略 = fallback,新国时延优选,日本时延优选,美国时延优选
 PROCESS-NAME,/Applications/ChatGPT.app/,日本手动策略
 PROCESS-NAME,/Applications/Cursor.app/,日本手动策略
 PROCESS-NAME,/Applications/UURemote.app/,DIRECT
+PROCESS-NAME,/Library/Input Methods/DoubaoIme.app/,DIRECT
 FINAL,兜底后备策略
 
 [Remote Rule]
@@ -141,6 +142,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SpaceXAI.list, policy
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LLM-Gateway.list, policy=日本时延优选, tag=LLM-Gateway, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, policy=兜底后备策略, tag=Speedtest, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LAN.list, policy=DIRECT, tag=LAN, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DIRECT, tag=CN REGION, enabled=true
 

@@ -1,0 +1,28 @@
+# NAME: DoubaoIme
+# AUTHOR: fzf-labs
+# REPO: https://github.com/fzf-labs/loon
+# UPDATED: 2026-12-05
+# NOTE: 豆包输入法 macOS 1.1.2（DoubaoIme、DoubaoImeSettings、DoubaoImeUpdater）。
+#       只收输入法自己的主机。不含整站 doubao.com、doubaocdn.com、bytedance.com、
+#       zijieapi.com、snssdk.com、byteimg.com，也不含 api-normal.doubao.com、
+#       speech.bytedance.com、pc-mon.zijieapi.com。
+#       进程直连写在配置 [Rule]：PROCESS-NAME,/Library/Input Methods/DoubaoIme.app/,DIRECT
+# TOTAL: 10
+
+# 业务 API、设置页和长连接入口。frontier-ime 不是 ime.doubao.com 的子域。
+DOMAIN-SUFFIX,ime.doubao.com
+DOMAIN,ime-igw.doubao.com
+DOMAIN-SUFFIX,frontier-ime.doubao.com
+DOMAIN-SUFFIX,shurufa.doubao.com
+
+# 语音长连接主机名带机房和序号，例如 frontier100-audio-ime-quic-lq.doubao.com。
+DOMAIN-KEYWORD,audio-ime
+
+# 火山引擎上的输入法网关
+DOMAIN-SUFFIX,ime.oceancloudapi.com
+DOMAIN-SUFFIX,ime-gw.oceancloudapi.com
+
+# 剪贴板图床和词库签名 CDN。只匹配主机名里的 ime，不收整站。
+DOMAIN-KEYWORD,ime-clip
+DOMAIN-KEYWORD,ime-pts-sign
+DOMAIN,lf-wave.doubaocdn.com
