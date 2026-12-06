@@ -105,6 +105,7 @@ TikTok策略 = fallback,新国时延优选,日本时延优选,美国时延优选
 # 请勿修改远程CN REGION规则的排序甚至删除
 PROCESS-NAME,/Applications/ChatGPT.app/,日本手动策略
 PROCESS-NAME,/Applications/Cursor.app/,日本手动策略
+PROCESS-NAME,/Users/fuzhifei/.local/bin/agy,美国手动策略
 PROCESS-NAME,/Applications/UURemote.app/,DIRECT
 PROCESS-NAME,/Library/Input Methods/DoubaoIme.app/,DIRECT
 FINAL,兜底后备策略
