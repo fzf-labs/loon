@@ -43,7 +43,7 @@ rules/
   LAN.list             # 私网地址，DIRECT
   China.list           # GEOIP,cn，DIRECT
 configs/
-  自动.lcf            # 当前使用的配置，订阅地址和证书已换成占位
+  all.lcf              # 当前使用的配置，订阅地址和证书已换成占位
 ```
 
 ## 在 Loon 中使用
@@ -91,7 +91,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 
 ## 配置
 
-`configs/自动.lcf` 是当前正在使用的配置副本。订阅地址和 MITM 证书已换成空占位，导入后需要自己填回本机的订阅链接。本机完整配置仍以 iCloud 里的 `自动` 为准，不要把带订阅 token 的文件提交到这个仓库。
+`configs/all.lcf` 是当前正在使用的配置副本。订阅地址和 MITM 证书已换成空占位，导入后需要自己填回本机的订阅链接。本机完整配置仍以 iCloud 里的 `all` 为准，不要把带订阅 token 的文件提交到这个仓库。
 
 ## 规则说明
 
@@ -119,7 +119,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 
 ### 仓库
 
-- [luestr/ShuntRules](https://github.com/luestr/ShuntRules)：可莉的分流规则。`configs/自动.lcf` 的配置段和插件入口沿用这份自动配置，作者为 [iKeLee](https://t.me/iKeLee)，插件中心是 [hub.kelee.one](https://hub.kelee.one)。`Telegram`、`TikTok`、`Speedtest`、`AI`、`LAN`、`China` 按本机旧 `.lsr` 重写。
+- [luestr/ShuntRules](https://github.com/luestr/ShuntRules)：可莉的分流规则。`configs/all.lcf` 的配置段和插件入口沿用这份自动配置，作者为 [iKeLee](https://t.me/iKeLee)，插件中心是 [hub.kelee.one](https://hub.kelee.one)。`Telegram`、`TikTok`、`Speedtest`、`AI`、`LAN`、`China` 按本机旧 `.lsr` 重写。
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)：`rules/Telegram.list` 的 40 条与其中的 [Telegram.list](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Loon/Telegram/Telegram.list) 一致，许可证为 GPL-3.0，全文见 `LICENSE-GPL`。
 - [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip)：`geoip-url` 使用的 `Country.mmdb`。数据来自 [MaxMind GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data)。
 - [P3TERX/GeoLite.mmdb](https://github.com/P3TERX/GeoLite.mmdb)：`ipasn-url` 使用的 GeoLite2 ASN 库。
