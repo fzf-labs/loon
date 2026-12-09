@@ -53,33 +53,33 @@ configs/
 ```ini
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Telegram.list, policy=兜底后备策略, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=TikTok策略, tag=TikTok, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=美国时延优选, tag=Apple, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=日本时延优选, tag=OpenAI, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=日本时延优选, tag=Claude, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Google.list, policy=日本时延优选, tag=Google, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Copilot.list, policy=日本时延优选, tag=Copilot, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Perplexity.list, policy=日本时延优选, tag=Perplexity, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Mistral.list, policy=日本时延优选, tag=Mistral, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Kimi.list, policy=日本时延优选, tag=Kimi, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Poe.list, policy=日本时延优选, tag=Poe, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/HuggingFace.list, policy=日本时延优选, tag=HuggingFace, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Groq.list, policy=日本时延优选, tag=Groq, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Meta.list, policy=日本时延优选, tag=Meta, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Ollama.list, policy=日本时延优选, tag=Ollama, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenRouter.list, policy=日本时延优选, tag=OpenRouter, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/JetBrains.list, policy=日本时延优选, tag=JetBrains, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Trae.list, policy=日本时延优选, tag=Trae, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Alibaba.list, policy=日本时延优选, tag=Alibaba, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zhipu.list, policy=日本时延优选, tag=Zhipu, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/StepFun.list, policy=日本时延优选, tag=StepFun, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SiliconFlow.list, policy=日本时延优选, tag=SiliconFlow, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/MiniMax.list, policy=日本时延优选, tag=MiniMax, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Xiaomi.list, policy=日本时延优选, tag=Xiaomi, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zed.list, policy=日本时延优选, tag=Zed, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Devin.list, policy=日本时延优选, tag=Devin, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Nvidia.list, policy=日本时延优选, tag=Nvidia, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SpaceXAI.list, policy=日本时延优选, tag=SpaceXAI, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LLM-Gateway.list, policy=日本时延优选, tag=LLM-Gateway, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=时延优选-美国, tag=Apple, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=手动选择-日本, tag=OpenAI, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=时延优选-日本, tag=Claude, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Google.list, policy=时延优选-日本, tag=Google, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Copilot.list, policy=时延优选-日本, tag=Copilot, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Perplexity.list, policy=时延优选-日本, tag=Perplexity, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Mistral.list, policy=时延优选-日本, tag=Mistral, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Kimi.list, policy=时延优选-日本, tag=Kimi, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Poe.list, policy=时延优选-日本, tag=Poe, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/HuggingFace.list, policy=时延优选-日本, tag=HuggingFace, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Groq.list, policy=时延优选-日本, tag=Groq, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Meta.list, policy=时延优选-日本, tag=Meta, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Ollama.list, policy=时延优选-日本, tag=Ollama, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenRouter.list, policy=时延优选-日本, tag=OpenRouter, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/JetBrains.list, policy=时延优选-日本, tag=JetBrains, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Trae.list, policy=时延优选-日本, tag=Trae, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Alibaba.list, policy=时延优选-日本, tag=Alibaba, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zhipu.list, policy=时延优选-日本, tag=Zhipu, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/StepFun.list, policy=时延优选-日本, tag=StepFun, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SiliconFlow.list, policy=时延优选-日本, tag=SiliconFlow, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/MiniMax.list, policy=时延优选-日本, tag=MiniMax, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Xiaomi.list, policy=时延优选-日本, tag=Xiaomi, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zed.list, policy=时延优选-日本, tag=Zed, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Devin.list, policy=时延优选-日本, tag=Devin, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Nvidia.list, policy=时延优选-日本, tag=Nvidia, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SpaceXAI.list, policy=时延优选-日本, tag=SpaceXAI, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LLM-Gateway.list, policy=时延优选-日本, tag=LLM-Gateway, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, policy=兜底后备策略, tag=Speedtest, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
@@ -97,7 +97,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 
 `rules/SpaceXAI.list` 覆盖 Cursor、Grok、Grok Bot、登录域名和 X：`cursor.sh`、`cursor.com`、`cursorapi.com`、`cursor-cdn.com`、`cursorvm.com`、`anysphere.inc`，以及 `spacexsi.com`、`grok.com`、`grokbot.com`、`x.ai`、`grokusercontent.com`、`grokipedia.com`、`x.com`、`twitter.com`。`rules/Google.list` 覆盖 Google 全家桶，共 61 条，把原先 `Gemini.list` 的 18 条并入其中，同时包含 Google、YouTube、Gmail、Google Play、Android、Firebase、Blogger、Chromium 等域名，不包含 `google.cn`、`googleapis.cn`、`gstatic.cn`。`rules/OpenAI.list` 只包含 OpenAI 相关域名，共 23 条，不包含整站 `stripe.com`、`sentry.io`、`auth0.com`。ChatGPT 自己的 `o33249.ingest.sentry.io` 和 `o207216.ingest.sentry.io` 单独保留。原先 `AI.lsr` 里的其他服务按产品拆成独立规则，`LLM-Gateway.list` 只放剩余的模型 API 和网关。`microsoft.com`、`aliyuncs.com` 只保留具体主机，不包含整站 `bing.com`。`rules/China.list` 只有 `GEOIP,cn`。
 
-`rules/Apple.list` 覆盖 Apple 服务域名，共 21 条，远程规则策略为 `美国时延优选`。包含 `apple.com`、`icloud.com`、`mzstatic.com`、`cdn-apple.com` 等后缀。不包含整站 `akadns.net`、`edgekey.net`、`crashlytics.com`，也不包含 `apple.com.cn`、`icloud.com.cn`。
+`rules/Apple.list` 覆盖 Apple 服务域名，共 21 条，远程规则策略为 `时延优选-美国`。包含 `apple.com`、`icloud.com`、`mzstatic.com`、`cdn-apple.com` 等后缀。不包含整站 `akadns.net`、`edgekey.net`、`crashlytics.com`，也不包含 `apple.com.cn`、`icloud.com.cn`。
 
 `rules/UURemote.list` 只覆盖网易 UU 远程，共 13 条，策略为 `DIRECT`。包含 `nrd.nie.163.com`、`uuyc.163.com`、`gameviewer.com`、`proxima.nie.netease.com`、`fp.ps.netease.com`，以及 `gv.163.com`、`sentry.netease.com`、`o540343.ingest.sentry.io`、`adl.netease.com` 这些具体主机。不含整站 `163.com`、`netease.com`。整包进程直连写在配置里：`PROCESS-NAME,/Applications/UURemote.app/,DIRECT`，这样会话节点的 UDP 不依赖域名。
 

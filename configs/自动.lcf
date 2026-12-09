@@ -1,5 +1,5 @@
-# Loon 自动配置。按地区时延优选节点，国内 IP 直连。
-# Date: 2026-11-26
+# Loon 自动配置。按地区提供手动选择、时延优选、故障转移，国内 IP 直连。
+# Date: 2026-12-09
 # Repo: https://github.com/fzf-labs/loon
 # 规则文件在 rules/，说明见 README.md
 
@@ -33,79 +33,127 @@ bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,1
 订阅 = https://example.com/your-subscription, udp=true, block-quic=true, fast-open=default, vmess-aead=default, skip-cert-verify=true, enabled=true, flexible-sni=false
 
 [Remote Filter]
-香港节点 = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-台湾节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-日本节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-韩国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-新国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-美国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-德国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇩🇪|德国|(\b(DE|DEU|Germany)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-马来节点 = NameRegex, FilterKey = "^(?=.*((?i)🇲🇾|马来西亚|马来|吉隆坡|(\b(MY|MYS|Malaysia)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-泰国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇭|泰国|曼谷|(\b(TH|THA|Thailand|Bangkok)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-越南节点 = NameRegex, FilterKey = "^(?=.*((?i)🇻🇳|越南|胡志明|河内|(\b(VN|VNM|Vietnam)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-英国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇬🇧|英国|伦敦|(\b(UK|GB|GBR|United Kingdom|London)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-法国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇫🇷|法国|巴黎|(\b(FR|FRA|France|Paris)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-意大利节点 = NameRegex, FilterKey = "^(?=.*((?i)🇮🇹|意大利|米兰|(\b(IT|ITA|Italy|Milan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-瑞士节点 = NameRegex, FilterKey = "^(?=.*((?i)🇨🇭|瑞士|苏黎世|(\b(CH|CHE|Switzerland|Zurich)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-芬兰节点 = NameRegex, FilterKey = "^(?=.*((?i)🇫🇮|芬兰|赫尔辛基|(\b(FI|FIN|Finland|Helsinki)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-土耳其节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇷|土耳其|伊斯坦布尔|(\b(TR|TUR|Turkey|Istanbul)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-加拿大节点 = NameRegex, FilterKey = "^(?=.*((?i)🇨🇦|加拿大|多伦多|温哥华|蒙特利尔|(\b(CA|CAN|Canada|Toronto|Vancouver)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-澳洲节点 = NameRegex, FilterKey = "^(?=.*((?i)🇦🇺|澳大利亚|澳洲|悉尼|墨尔本|(\b(AU|AUS|Australia|Sydney)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-# 自动策略：香港、台湾、日本、韩国、新加坡测 Pro 或优化；美国、德国只测优化。排除家庭宽带和 Basic。
-香港自动节点 = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)))(?=.*((?i)\bpro\b|优化))(?!.*((?i)家庭|basic|回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-台湾自动节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?=.*((?i)\bpro\b|优化))(?!.*((?i)家庭|basic|回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-日本自动节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?=.*((?i)\bpro\b|优化))(?!.*((?i)家庭|basic|回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-韩国自动节点 = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)))(?=.*((?i)\bpro\b|优化))(?!.*((?i)家庭|basic|回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-新国自动节点 = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?=.*((?i)\bpro\b|优化))(?!.*((?i)家庭|basic|回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-美国自动节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|(\b(US|USA|United States)(\d+)?\b)))(?=.*优化)(?!.*((?i)家庭|basic|回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-德国自动节点 = NameRegex, FilterKey = "^(?=.*((?i)🇩🇪|德国|(\b(DE|DEU|Germany)(\d+)?\b)))(?=.*优化)(?!.*((?i)家庭|basic|回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-游戏节点 = NameRegex, FilterKey = "^(?=.*((?i)游戏|🎮|(\b(GAME)(\d+)?\b)))(?!.*((?i)回国|校园)).*$"
-全球节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+香港节点 = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+台湾节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+日本节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+韩国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+新国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+美国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+德国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇩🇪|德国|(\b(DE|DEU|Germany)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+马来节点 = NameRegex, FilterKey = "^(?=.*((?i)🇲🇾|马来西亚|马来|吉隆坡|(\b(MY|MYS|Malaysia)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+泰国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇭|泰国|曼谷|(\b(TH|THA|Thailand|Bangkok)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+越南节点 = NameRegex, FilterKey = "^(?=.*((?i)🇻🇳|越南|胡志明|河内|(\b(VN|VNM|Vietnam)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+英国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇬🇧|英国|伦敦|(\b(UK|GB|GBR|United Kingdom|London)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+法国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇫🇷|法国|巴黎|(\b(FR|FRA|France|Paris)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+意大利节点 = NameRegex, FilterKey = "^(?=.*((?i)🇮🇹|意大利|米兰|(\b(IT|ITA|Italy|Milan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+瑞士节点 = NameRegex, FilterKey = "^(?=.*((?i)🇨🇭|瑞士|苏黎世|(\b(CH|CHE|Switzerland|Zurich)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+芬兰节点 = NameRegex, FilterKey = "^(?=.*((?i)🇫🇮|芬兰|赫尔辛基|(\b(FI|FIN|Finland|Helsinki)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+土耳其节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇷|土耳其|伊斯坦布尔|(\b(TR|TUR|Turkey|Istanbul)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+加拿大节点 = NameRegex, FilterKey = "^(?=.*((?i)🇨🇦|加拿大|多伦多|温哥华|蒙特利尔|(\b(CA|CAN|Canada|Toronto|Vancouver)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+澳洲节点 = NameRegex, FilterKey = "^(?=.*((?i)🇦🇺|澳大利亚|澳洲|悉尼|墨尔本|(\b(AU|AUS|Australia|Sydney)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+# 稳定节点：同地区里名称带专线、IPLC 或优化的节点，供故障转移优先使用
+香港稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+台湾稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+日本稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+韩国稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+新国稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+美国稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+德国稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇩🇪|德国|(\b(DE|DEU|Germany)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+马来稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇲🇾|马来西亚|马来|吉隆坡|(\b(MY|MYS|Malaysia)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+泰国稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇭|泰国|曼谷|(\b(TH|THA|Thailand|Bangkok)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+越南稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇻🇳|越南|胡志明|河内|(\b(VN|VNM|Vietnam)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+英国稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇬🇧|英国|伦敦|(\b(UK|GB|GBR|United Kingdom|London)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+法国稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇫🇷|法国|巴黎|(\b(FR|FRA|France|Paris)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+意大利稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇮🇹|意大利|米兰|(\b(IT|ITA|Italy|Milan)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+瑞士稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇨🇭|瑞士|苏黎世|(\b(CH|CHE|Switzerland|Zurich)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+芬兰稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇫🇮|芬兰|赫尔辛基|(\b(FI|FIN|Finland|Helsinki)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+土耳其稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇷|土耳其|伊斯坦布尔|(\b(TR|TUR|Turkey|Istanbul)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+加拿大稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇨🇦|加拿大|多伦多|温哥华|蒙特利尔|(\b(CA|CAN|Canada|Toronto|Vancouver)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+澳洲稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)🇦🇺|澳大利亚|澳洲|悉尼|墨尔本|(\b(AU|AUS|Australia|Sydney)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|游戏|🎮|V6|(\b(GAME)\b))).*$"
+游戏节点 = NameRegex, FilterKey = "^(?=.*((?i)游戏|🎮|(\b(GAME)(\d+)?\b)))(?!.*((?i)回国|校园|V6)).*$"
+游戏稳定节点 = NameRegex, FilterKey = "^(?=.*((?i)游戏|🎮|(\b(GAME)(\d+)?\b)))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)回国|校园|V6)).*$"
+全球节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)建议|卡顿|切换|套餐|剩余|V6|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+全球稳定节点 = NameRegex, FilterKey = "^(?=.*(.))(?=.*((?i)专线|IPLC|优化))(?!.*((?i)建议|卡顿|切换|套餐|剩余|V6|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
 
 [Proxy Group]
-# 手动策略组
-香港手动策略 = select,香港节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
-台湾手动策略 = select,台湾节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
-日本手动策略 = select,日本节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
-韩国手动策略 = select,韩国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
-新国手动策略 = select,新国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
-美国手动策略 = select,美国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
-德国手动策略 = select,德国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/DE.png
-马来手动策略 = select,马来节点,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Malaysia.png
-泰国手动策略 = select,泰国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TH.png
-越南手动策略 = select,越南节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/VN.png
-英国手动策略 = select,英国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/UK.png
-法国手动策略 = select,法国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/FR.png
-意大利手动策略 = select,意大利节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/IT.png
-瑞士手动策略 = select,瑞士节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CH.png
-芬兰手动策略 = select,芬兰节点,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Finland.png
-土耳其手动策略 = select,土耳其节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TR.png
-加拿大手动策略 = select,加拿大节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CA.png
-澳洲手动策略 = select,澳洲节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/AU.png
-游戏手动策略 = select,游戏节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
-全球手动策略 = select,全球节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+# 手动选择：select，使用该地区全部节点，不含 V6
+手动选择-香港 = select,香港节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+手动选择-台湾 = select,台湾节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+手动选择-日本 = select,日本节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+手动选择-韩国 = select,韩国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+手动选择-新国 = select,新国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+手动选择-美国 = select,美国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+手动选择-德国 = select,德国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/DE.png
+手动选择-马来 = select,马来节点,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Malaysia.png
+手动选择-泰国 = select,泰国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TH.png
+手动选择-越南 = select,越南节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/VN.png
+手动选择-英国 = select,英国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/UK.png
+手动选择-法国 = select,法国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/FR.png
+手动选择-意大利 = select,意大利节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/IT.png
+手动选择-瑞士 = select,瑞士节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CH.png
+手动选择-芬兰 = select,芬兰节点,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Finland.png
+手动选择-土耳其 = select,土耳其节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TR.png
+手动选择-加拿大 = select,加拿大节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CA.png
+手动选择-澳洲 = select,澳洲节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/AU.png
+手动选择-游戏 = select,游戏节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
+手动选择-全球 = select,全球节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
 # --------------------------------
-# 时延优选策略组
-香港时延优选 = fallback,香港自动节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
-台湾时延优选 = fallback,台湾自动节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
-日本时延优选 = fallback,日本自动节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
-韩国时延优选 = fallback,韩国自动节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
-新国时延优选 = fallback,新国自动节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
-美国时延优选 = fallback,美国自动节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
-德国时延优选 = fallback,德国自动节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/DE.png
+# 时延优选：url-test，节点范围与同地区的手动选择相同
+时延优选-香港 = url-test,香港节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+时延优选-台湾 = url-test,台湾节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+时延优选-日本 = url-test,日本节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+时延优选-韩国 = url-test,韩国节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+时延优选-新国 = url-test,新国节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+时延优选-美国 = url-test,美国节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+时延优选-德国 = url-test,德国节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/DE.png
+时延优选-马来 = url-test,马来节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Malaysia.png
+时延优选-泰国 = url-test,泰国节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TH.png
+时延优选-越南 = url-test,越南节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/VN.png
+时延优选-英国 = url-test,英国节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/UK.png
+时延优选-法国 = url-test,法国节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/FR.png
+时延优选-意大利 = url-test,意大利节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/IT.png
+时延优选-瑞士 = url-test,瑞士节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CH.png
+时延优选-芬兰 = url-test,芬兰节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Finland.png
+时延优选-土耳其 = url-test,土耳其节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TR.png
+时延优选-加拿大 = url-test,加拿大节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CA.png
+时延优选-澳洲 = url-test,澳洲节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/AU.png
+时延优选-游戏 = url-test,游戏节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
+时延优选-全球 = url-test,全球节点,interval = 600,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+# --------------------------------
+# 故障转移：fallback。先用同地区稳定节点（专线、IPLC、优化），再用该地区全部节点
+故障转移-香港 = fallback,香港稳定节点,香港节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+故障转移-台湾 = fallback,台湾稳定节点,台湾节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+故障转移-日本 = fallback,日本稳定节点,日本节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+故障转移-韩国 = fallback,韩国稳定节点,韩国节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+故障转移-新国 = fallback,新国稳定节点,新国节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+故障转移-美国 = fallback,美国稳定节点,美国节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+故障转移-德国 = fallback,德国稳定节点,德国节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/DE.png
+故障转移-马来 = fallback,马来稳定节点,马来节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Malaysia.png
+故障转移-泰国 = fallback,泰国稳定节点,泰国节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TH.png
+故障转移-越南 = fallback,越南稳定节点,越南节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/VN.png
+故障转移-英国 = fallback,英国稳定节点,英国节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/UK.png
+故障转移-法国 = fallback,法国稳定节点,法国节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/FR.png
+故障转移-意大利 = fallback,意大利稳定节点,意大利节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/IT.png
+故障转移-瑞士 = fallback,瑞士稳定节点,瑞士节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CH.png
+故障转移-芬兰 = fallback,芬兰稳定节点,芬兰节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Finland.png
+故障转移-土耳其 = fallback,土耳其稳定节点,土耳其节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TR.png
+故障转移-加拿大 = fallback,加拿大稳定节点,加拿大节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/CA.png
+故障转移-澳洲 = fallback,澳洲稳定节点,澳洲节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/AU.png
+故障转移-游戏 = fallback,游戏稳定节点,游戏节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
+故障转移-全球 = fallback,全球稳定节点,全球节点,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
 # --------------------------------
 # 兜底策略后备
-TikTok策略 = fallback,新国时延优选,日本时延优选,美国时延优选,台湾时延优选,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
-兜底后备策略 = fallback,香港时延优选,台湾时延优选,日本时延优选,韩国时延优选,新国时延优选,美国时延优选,德国时延优选,interval = 600,max-timeout = 2000,img-url = https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/fallback.png
+TikTok策略 = fallback,时延优选-新国,时延优选-日本,时延优选-美国,时延优选-台湾,interval = 600,max-timeout = 2000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+兜底后备策略 = fallback,时延优选-香港,时延优选-日本,时延优选-美国,interval = 600,max-timeout = 2000,img-url = https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/fallback.png
 
 [Rule]
 # 当配置文件中没有任何有效策略组时，Loon将使用内置的PROXY策略组
 # 当配置文件中存在有效的策略组时，内置的PROXY策略组将不再允许被调用，仅可使用用户配置的策略组
 # 配置文件已自带远程GEOIP, cn, DIRECT规则，请勿在此添加
 # 请勿修改远程CN REGION规则的排序甚至删除
-PROCESS-NAME,/Applications/ChatGPT.app/,日本手动策略
-PROCESS-NAME,/Applications/Cursor.app/,日本手动策略
-PROCESS-NAME,/Users/fuzhifei/.local/bin/agy,美国手动策略
+PROCESS-NAME,/Applications/ChatGPT.app/,手动选择-日本
+PROCESS-NAME,/Applications/Cursor.app/,手动选择-日本
+PROCESS-NAME,/Users/fuzhifei/.local/bin/agy,手动选择-美国
 PROCESS-NAME,/Applications/UURemote.app/,DIRECT
 PROCESS-NAME,/Library/Input Methods/DoubaoIme.app/,DIRECT
 FINAL,兜底后备策略
@@ -113,33 +161,33 @@ FINAL,兜底后备策略
 [Remote Rule]
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Telegram.list, policy=兜底后备策略, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=TikTok策略, tag=TikTok, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=美国时延优选, tag=Apple, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=日本手动策略, tag=OpenAI, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=日本时延优选, tag=Claude, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Google.list, policy=日本时延优选, tag=Google, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Copilot.list, policy=日本时延优选, tag=Copilot, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Perplexity.list, policy=日本时延优选, tag=Perplexity, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Mistral.list, policy=日本时延优选, tag=Mistral, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Kimi.list, policy=日本时延优选, tag=Kimi, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Poe.list, policy=日本时延优选, tag=Poe, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/HuggingFace.list, policy=日本时延优选, tag=HuggingFace, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Groq.list, policy=日本时延优选, tag=Groq, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Meta.list, policy=日本时延优选, tag=Meta, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Ollama.list, policy=日本时延优选, tag=Ollama, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenRouter.list, policy=日本时延优选, tag=OpenRouter, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/JetBrains.list, policy=日本时延优选, tag=JetBrains, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Trae.list, policy=日本时延优选, tag=Trae, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Alibaba.list, policy=日本时延优选, tag=Alibaba, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zhipu.list, policy=日本时延优选, tag=Zhipu, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/StepFun.list, policy=日本时延优选, tag=StepFun, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SiliconFlow.list, policy=日本时延优选, tag=SiliconFlow, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/MiniMax.list, policy=日本时延优选, tag=MiniMax, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Xiaomi.list, policy=日本时延优选, tag=Xiaomi, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zed.list, policy=日本时延优选, tag=Zed, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Devin.list, policy=日本时延优选, tag=Devin, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Nvidia.list, policy=日本时延优选, tag=Nvidia, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SpaceXAI.list, policy=日本时延优选, tag=SpaceXAI, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LLM-Gateway.list, policy=日本时延优选, tag=LLM-Gateway, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=时延优选-美国, tag=Apple, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=手动选择-日本, tag=OpenAI, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=时延优选-日本, tag=Claude, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Google.list, policy=时延优选-日本, tag=Google, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Copilot.list, policy=时延优选-日本, tag=Copilot, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Perplexity.list, policy=时延优选-日本, tag=Perplexity, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Mistral.list, policy=时延优选-日本, tag=Mistral, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Kimi.list, policy=时延优选-日本, tag=Kimi, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Poe.list, policy=时延优选-日本, tag=Poe, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/HuggingFace.list, policy=时延优选-日本, tag=HuggingFace, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Groq.list, policy=时延优选-日本, tag=Groq, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Meta.list, policy=时延优选-日本, tag=Meta, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Ollama.list, policy=时延优选-日本, tag=Ollama, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenRouter.list, policy=时延优选-日本, tag=OpenRouter, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/JetBrains.list, policy=时延优选-日本, tag=JetBrains, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Trae.list, policy=时延优选-日本, tag=Trae, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Alibaba.list, policy=时延优选-日本, tag=Alibaba, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zhipu.list, policy=时延优选-日本, tag=Zhipu, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/StepFun.list, policy=时延优选-日本, tag=StepFun, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SiliconFlow.list, policy=时延优选-日本, tag=SiliconFlow, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/MiniMax.list, policy=时延优选-日本, tag=MiniMax, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Xiaomi.list, policy=时延优选-日本, tag=Xiaomi, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Zed.list, policy=时延优选-日本, tag=Zed, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Devin.list, policy=时延优选-日本, tag=Devin, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Nvidia.list, policy=时延优选-日本, tag=Nvidia, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/SpaceXAI.list, policy=时延优选-日本, tag=SpaceXAI, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LLM-Gateway.list, policy=时延优选-日本, tag=LLM-Gateway, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, policy=兜底后备策略, tag=Speedtest, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
