@@ -40,6 +40,7 @@ rules/
   Speedtest.list       # 按原先约 18500 条测速主机名压缩
   UURemote.list        # 网易 UU 远程，DIRECT
   DoubaoIme.list       # 豆包输入法，DIRECT
+  WeType.list          # 微信输入法，DIRECT
   LAN.list             # 私网地址，DIRECT
   China.list           # GEOIP,cn，DIRECT
 configs/
@@ -83,6 +84,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LLM-Gateway.list, pol
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, policy=兜底后备策略, tag=Speedtest, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/WeType.list, policy=DIRECT, tag=WeType, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LAN.list, policy=DIRECT, tag=LAN, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DIRECT, tag=CN REGION, enabled=true
 ```
@@ -102,6 +104,8 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 `rules/UURemote.list` 只覆盖网易 UU 远程，共 13 条，策略为 `DIRECT`。包含 `nrd.nie.163.com`、`uuyc.163.com`、`gameviewer.com`、`proxima.nie.netease.com`、`fp.ps.netease.com`，以及 `gv.163.com`、`sentry.netease.com`、`o540343.ingest.sentry.io`、`adl.netease.com` 这些具体主机。不含整站 `163.com`、`netease.com`。整包进程直连写在配置里：`PROCESS-NAME,/Applications/UURemote.app/,DIRECT`，这样会话节点的 UDP 不依赖域名。
 
 `rules/DoubaoIme.list` 只覆盖豆包输入法 macOS 1.1.2，共 10 条，策略为 `DIRECT`。包含 `ime.doubao.com`、`ime-igw.doubao.com`、`frontier-ime.doubao.com`、`shurufa.doubao.com`、`ime.oceancloudapi.com`、`ime-gw.oceancloudapi.com`、`lf-wave.doubaocdn.com`，并用 `audio-ime`、`ime-clip`、`ime-pts-sign` 盖住序号会变的语音长连接和词库 CDN。不含整站 `doubao.com`、`doubaocdn.com`、`bytedance.com`、`zijieapi.com`、`snssdk.com`、`byteimg.com`，也不含 `api-normal.doubao.com`、`speech.bytedance.com`、`pc-mon.zijieapi.com`。整包进程直连写在配置里：`PROCESS-NAME,/Library/Input Methods/DoubaoIme.app/,DIRECT`，设置页和更新进程都在这个包里，语音和监控这些公共主机只在输入法进程内直连。
+
+`rules/WeType.list` 只覆盖微信输入法 macOS 3.0.3，共 5 条，策略为 `DIRECT`。包含 `wetype.weixin.qq.com`、`wetype995.weixin.qq.com`、`wetype.wxqcloud.qq.com`、`wxkeyboardcms-1258476243.file.myqcloud.com`，以及云端联想的 `wx-input-method-test-access.edgeless.cdn.myqcloud.com`。不含整站 `weixin.qq.com`、`qq.com`、`weread.qq.com`、`myqcloud.com`，也不含 `download.weread.qq.com`、`cdn.weread.qq.com`、`oss.weread.qq.com`、`z.weixin.qq.com`、`download.z.weixin.qq.com`、`ios.rqd.qq.com`、`rmonitor.qq.com`。整包进程直连写在配置里：`PROCESS-NAME,/Library/Input Methods/WeType.app/,DIRECT`，设置页、反馈页和更新进程都在这个包里，微信读书 CDN、微信反馈页和 Bugly 这些公共主机只在输入法进程内直连。
 
 `rules/Speedtest.list` 把原先约 18500 条测速服务器主机名收成 `speedtest`、`ookla` 两个关键词。`rules/TikTok.list` 把原先同一 CDN 下的多条主机名收成后缀，并去掉 `cocacola.co.jp`、`courses.snapsolve.com`、`api.snapkit.com`、`engagements.appsflyer.com` 这几个与 TikTok 无关的域名。
 
