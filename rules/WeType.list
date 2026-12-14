@@ -1,0 +1,23 @@
+# NAME: WeType
+# AUTHOR: fzf-labs
+# REPO: https://github.com/fzf-labs/loon
+# UPDATED: 2026-12-14
+# NOTE: 微信输入法 macOS 3.0.3（WeType、WeTypeSettings、WeTypeFeedback、WeTypeUpdater）。
+#       只收输入法自己的主机。不含整站 weixin.qq.com、qq.com、weread.qq.com、myqcloud.com，
+#       也不含 download.weread.qq.com、cdn.weread.qq.com、oss.weread.qq.com、
+#       z.weixin.qq.com、download.z.weixin.qq.com、ios.rqd.qq.com、rmonitor.qq.com。
+#       进程直连写在配置 [Rule]：PROCESS-NAME,/Library/Input Methods/WeType.app/,DIRECT
+# TOTAL: 5
+
+# 业务 API。wetype995 与 wetype 并列，不是子域。崩溃上报也走 wetype.weixin.qq.com。
+DOMAIN,wetype.weixin.qq.com
+DOMAIN,wetype995.weixin.qq.com
+
+# 帮助页
+DOMAIN,wetype.wxqcloud.qq.com
+
+# 设置页文章
+DOMAIN,wxkeyboardcms-1258476243.file.myqcloud.com
+
+# 云端联想长连接，主机名写在 3.0.3 包内。
+DOMAIN,wx-input-method-test-access.edgeless.cdn.myqcloud.com
