@@ -193,6 +193,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, polic
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/WeType.list, policy=DIRECT, tag=WeType, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UPush.list, policy=DIRECT, tag=UPush, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LAN.list, policy=DIRECT, tag=LAN, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DIRECT, tag=CN REGION, enabled=true
 

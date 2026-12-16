@@ -1,0 +1,10 @@
+# NAME: UPush
+# AUTHOR: fzf-labs
+# REPO: https://github.com/fzf-labs/loon
+# UPDATED: 2026-12-16
+# NOTE: 友盟推送 upush.umeng.com。
+#       只收这个推送主机及其子域。不含整站 umeng.com，
+#       也不含 msg.umeng.com、ulogs.umeng.com、errlog.umeng.com、errnewlog.umeng.com。
+# TOTAL: 1
+
+DOMAIN-SUFFIX,upush.umeng.com
