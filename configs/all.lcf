@@ -26,6 +26,8 @@ geoip-url = https://github.com/Loyalsoldier/geoip/releases/latest/download/Count
 ipasn-url = https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
 skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local,e.crashlynatics.com
 bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+# Xcode 真机调试 / DDI / TSS：排除 Fake IP，走真实 DNS
+real-ip = gs.apple.com, developer.apple.com, developerservices2.apple.com, appstoreconnect.apple.com, idmsa.apple.com, gdmf.apple.com, mesu.apple.com, oscdn.apple.com, updates.cdn-apple.com
 
 [Proxy]
 
@@ -162,6 +164,7 @@ FINAL,兜底后备策略
 [Remote Rule]
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Telegram.list, policy=兜底后备策略, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=TikTok策略, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/AppleDev.list, policy=DIRECT, tag=AppleDev, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=时延优选-美国, tag=Apple, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=手动选择-日本, tag=OpenAI, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=时延优选-日本, tag=Claude, enabled=true
@@ -193,7 +196,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, polic
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/WeType.list, policy=DIRECT, tag=WeType, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UPush.list, policy=DIRECT, tag=UPush, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Umeng.list, policy=DIRECT, tag=Umeng, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LAN.list, policy=DIRECT, tag=LAN, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DIRECT, tag=CN REGION, enabled=true
 
@@ -213,7 +216,7 @@ https://kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=false
 https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=兜底后备策略, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true

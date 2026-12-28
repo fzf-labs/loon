@@ -10,6 +10,7 @@
 rules/
   Telegram.list        # 按原先 Telegram.lsr 整理，40 条
   TikTok.list          # 按原先 TikTok.lsr 收成后缀
+  AppleDev.list        # Xcode / DDI / TSS，DIRECT
   Apple.list           # Apple 服务域名，指向美国
   OpenAI.list          # OpenAI / ChatGPT / Sora
   Claude.list          # Anthropic / Claude
@@ -41,7 +42,7 @@ rules/
   UURemote.list        # 网易 UU 远程，DIRECT
   DoubaoIme.list       # 豆包输入法，DIRECT
   WeType.list          # 微信输入法，DIRECT
-  UPush.list           # 友盟推送，DIRECT
+  Umeng.list           # 友盟，DIRECT
   LAN.list             # 私网地址，DIRECT
   China.list           # GEOIP,cn，DIRECT
 configs/
@@ -55,6 +56,7 @@ configs/
 ```ini
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Telegram.list, policy=兜底后备策略, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/TikTok.list, policy=TikTok策略, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/AppleDev.list, policy=DIRECT, tag=AppleDev, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Apple.list, policy=时延优选-美国, tag=Apple, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/OpenAI.list, policy=手动选择-日本, tag=OpenAI, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Claude.list, policy=时延优选-日本, tag=Claude, enabled=true
@@ -86,7 +88,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Speedtest.list, polic
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UURemote.list, policy=DIRECT, tag=UURemote, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/DoubaoIme.list, policy=DIRECT, tag=DoubaoIme, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/WeType.list, policy=DIRECT, tag=WeType, enabled=true
-https://raw.githubusercontent.com/fzf-labs/loon/main/rules/UPush.list, policy=DIRECT, tag=UPush, enabled=true
+https://raw.githubusercontent.com/fzf-labs/loon/main/rules/Umeng.list, policy=DIRECT, tag=Umeng, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/LAN.list, policy=DIRECT, tag=LAN, enabled=true
 https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DIRECT, tag=CN REGION, enabled=true
 ```
@@ -101,6 +103,8 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 
 `rules/SpaceXAI.list` 覆盖 Cursor、Grok、Grok Bot、登录域名和 X：`cursor.sh`、`cursor.com`、`cursorapi.com`、`cursor-cdn.com`、`cursorvm.com`、`anysphere.inc`，以及 `spacexsi.com`、`grok.com`、`grokbot.com`、`x.ai`、`grokusercontent.com`、`grokipedia.com`、`x.com`、`twitter.com`。`rules/Google.list` 覆盖 Google 全家桶，共 61 条，把原先 `Gemini.list` 的 18 条并入其中，同时包含 Google、YouTube、Gmail、Google Play、Android、Firebase、Blogger、Chromium 等域名，不包含 `google.cn`、`googleapis.cn`、`gstatic.cn`。`rules/OpenAI.list` 只包含 OpenAI 相关域名，共 23 条，不包含整站 `stripe.com`、`sentry.io`、`auth0.com`。ChatGPT 自己的 `o33249.ingest.sentry.io` 和 `o207216.ingest.sentry.io` 单独保留。原先 `AI.lsr` 里的其他服务按产品拆成独立规则，`LLM-Gateway.list` 只放剩余的模型 API 和网关。`microsoft.com`、`aliyuncs.com` 只保留具体主机，不包含整站 `bing.com`。`rules/China.list` 只有 `GEOIP,cn`。
 
+`rules/AppleDev.list` 只覆盖 Xcode 真机调试 / Developer Disk Image / TSS 相关主机，共 9 条，策略为 `DIRECT`，且必须排在 `Apple.list` 之前。包含 `gs.apple.com`、`developer.apple.com`、`developerservices2.apple.com`、`appstoreconnect.apple.com`、`idmsa.apple.com`、`gdmf.apple.com`、`mesu.apple.com`、`oscdn.apple.com`、`updates.cdn-apple.com`。不含整站 `apple.com`、`cdn-apple.com`。本机配置另在 `[General]` 为这些域名设置 `real-ip`，避免 Fake IP。
+
 `rules/Apple.list` 覆盖 Apple 服务域名，共 21 条，远程规则策略为 `时延优选-美国`。包含 `apple.com`、`icloud.com`、`mzstatic.com`、`cdn-apple.com` 等后缀。不包含整站 `akadns.net`、`edgekey.net`、`crashlytics.com`，也不包含 `apple.com.cn`、`icloud.com.cn`。
 
 `rules/UURemote.list` 只覆盖网易 UU 远程，共 13 条，策略为 `DIRECT`。包含 `nrd.nie.163.com`、`uuyc.163.com`、`gameviewer.com`、`proxima.nie.netease.com`、`fp.ps.netease.com`，以及 `gv.163.com`、`sentry.netease.com`、`o540343.ingest.sentry.io`、`adl.netease.com` 这些具体主机。不含整站 `163.com`、`netease.com`。整包进程直连写在配置里：`PROCESS-NAME,/Applications/UURemote.app/,DIRECT`，这样会话节点的 UDP 不依赖域名。
@@ -109,7 +113,7 @@ https://raw.githubusercontent.com/fzf-labs/loon/main/rules/China.list, policy=DI
 
 `rules/WeType.list` 只覆盖微信输入法 macOS 3.0.3，共 5 条，策略为 `DIRECT`。包含 `wetype.weixin.qq.com`、`wetype995.weixin.qq.com`、`wetype.wxqcloud.qq.com`、`wxkeyboardcms-1258476243.file.myqcloud.com`，以及云端联想的 `wx-input-method-test-access.edgeless.cdn.myqcloud.com`。不含整站 `weixin.qq.com`、`qq.com`、`weread.qq.com`、`myqcloud.com`，也不含 `download.weread.qq.com`、`cdn.weread.qq.com`、`oss.weread.qq.com`、`z.weixin.qq.com`、`download.z.weixin.qq.com`、`ios.rqd.qq.com`、`rmonitor.qq.com`。整包进程直连写在配置里：`PROCESS-NAME,/Library/Input Methods/WeType.app/,DIRECT`，设置页、反馈页和更新进程都在这个包里，微信读书 CDN、微信反馈页和 Bugly 这些公共主机只在输入法进程内直连。
 
-`rules/UPush.list` 只覆盖友盟推送 `upush.umeng.com`，共 1 条，策略为 `DIRECT`。用后缀盖住这个主机及其子域。不含整站 `umeng.com`，也不含 `msg.umeng.com`、`ulogs.umeng.com`、`errlog.umeng.com`、`errnewlog.umeng.com`。
+`rules/Umeng.list` 覆盖友盟及相关域名，共 28 条，策略为 `DIRECT`。`umeng.com` 的后缀包含 `upush.umeng.com`、`msg.umeng.com`、`ulogs.umeng.com`、`errlog.umeng.com`。另外包含 `umengcloud.com`、`umsns.com`、`umtrack.com`、`um0.cn`、`um1.cn`，以及广告插件里和 `umeng.com` 写在同一段的 `lydaas.com`、`wrating.com`、`mobmore.com`、`whalecloud.com` 等关联域名。不含个推 `getui.com`、`igexin.com`。
 
 `rules/Speedtest.list` 把原先约 18500 条测速服务器主机名收成 `speedtest`、`ookla` 两个关键词。`rules/TikTok.list` 把原先同一 CDN 下的多条主机名收成后缀，并去掉 `cocacola.co.jp`、`courses.snapsolve.com`、`api.snapkit.com`、`engagements.appsflyer.com` 这几个与 TikTok 无关的域名。
 

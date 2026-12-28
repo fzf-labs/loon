@@ -1,0 +1,41 @@
+# NAME: Umeng
+# AUTHOR: fzf-labs
+# REPO: https://github.com/fzf-labs/loon
+# UPDATED: 2026-12-16
+# NOTE: 友盟及相关域名，策略为 DIRECT。
+#       umeng.com 的后缀已盖住 upush、msg、ulogs、errlog 这些子域。
+#       后半段是广告插件里和 umeng.com 写在同一段的域名，含友盟+ / 瓴羊。
+#       不含个推 getui.com、igexin.com。
+# TOTAL: 28
+
+# 友盟主域、统计、分享和推送
+DOMAIN-SUFFIX,umeng.com
+DOMAIN-SUFFIX,umengcloud.com
+DOMAIN-SUFFIX,umsns.com
+DOMAIN-SUFFIX,umtrack.com
+DOMAIN-SUFFIX,umtrack0.com
+DOMAIN-SUFFIX,umtrack1.com
+DOMAIN-SUFFIX,umtrack2.com
+DOMAIN-SUFFIX,um0.cn
+DOMAIN-SUFFIX,um1.cn
+DOMAIN-SUFFIX,umv0.com
+DOMAIN-SUFFIX,umv5.com
+
+# 同一段里的关联域名
+DOMAIN-SUFFIX,lydass.net
+DOMAIN-SUFFIX,lydass.com.cn
+DOMAIN-SUFFIX,lydass.cn
+DOMAIN-SUFFIX,lydaas.net
+DOMAIN-SUFFIX,lydaas.cn
+DOMAIN-SUFFIX,lydaas.com.cn
+DOMAIN-SUFFIX,lydaas.com
+DOMAIN-SUFFIX,fwosapp.com
+DOMAIN-SUFFIX,rhinokeen.com
+DOMAIN-SUFFIX,xixikf.com
+DOMAIN-SUFFIX,wrating.com
+DOMAIN-SUFFIX,puata.info
+DOMAIN-SUFFIX,mobmore.com
+DOMAIN-SUFFIX,eshiqi.com
+DOMAIN-SUFFIX,dratio.com
+DOMAIN-SUFFIX,uyunad.com
+DOMAIN-SUFFIX,whalecloud.com
