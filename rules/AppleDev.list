@@ -1,0 +1,18 @@
+# NAME: AppleDev
+# AUTHOR: fzf-labs
+# REPO: https://github.com/fzf-labs/loon
+# UPDATED: 2026-12-28
+# NOTE: Xcode 真机调试 / Developer Disk Image / TSS 签名相关主机。
+#       只覆盖必要具体域名，不含整站 apple.com、icloud.com、cdn-apple.com。
+#       需排在 Apple.list 之前，并配 policy=DIRECT；本机 General 另配 real-ip。
+# TOTAL: 9
+
+DOMAIN,gs.apple.com
+DOMAIN,developer.apple.com
+DOMAIN,developerservices2.apple.com
+DOMAIN,appstoreconnect.apple.com
+DOMAIN,idmsa.apple.com
+DOMAIN,gdmf.apple.com
+DOMAIN,mesu.apple.com
+DOMAIN,oscdn.apple.com
+DOMAIN,updates.cdn-apple.com
